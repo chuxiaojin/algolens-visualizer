@@ -1,0 +1,22 @@
+[
+  {
+    "id": "ex-13-1-mc",
+    "lessonId": "13-1-backtracking",
+    "type": "multiple_choice",
+    "title": "回溯核心三要素",
+    "prompt": "回溯算法递归调用 backtrack(...) 返回后，为什么必须执行“撤销选择”操作？",
+    "options": [
+      {
+        "id": "a",
+        "text": "恢复共享状态数组/棋盘现场，以便同层 for 循环尝试下一个候选分支"
+      },
+      {
+        "id": "b",
+        "text": "为了释放数组内存防止泄漏",
+        "wrongReason": "主要目的是恢复状态快照供兄弟分支使用。"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "状态变量（如 board、used）通常全局或引用传递，回退时必须 Undo 清除本分支痕迹。"
+  }
+]

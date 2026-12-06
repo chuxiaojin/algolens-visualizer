@@ -1,0 +1,22 @@
+[
+  {
+    "id": "ex-07-2-mc",
+    "lessonId": "07-2-binary-tree-array",
+    "type": "multiple_choice",
+    "title": "索引公式检验",
+    "prompt": "当根节点保存在数组下标 0 时，下标为 i 的节点其右子节点下标为？",
+    "options": [
+      {
+        "id": "a",
+        "text": "2 * i + 2"
+      },
+      {
+        "id": "b",
+        "text": "2 * i + 1",
+        "wrongReason": "2 * i + 1 是左子节点；若从下标 1 开始才是 2i 和 2i+1。"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "0-based 编号中，节点 i 的左子为 2i+1，右子为 2i+2，父节点为 floor((i-1)/2)。"
+  }
+]

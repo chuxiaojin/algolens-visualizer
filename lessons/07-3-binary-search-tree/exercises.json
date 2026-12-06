@@ -1,0 +1,22 @@
+[
+  {
+    "id": "ex-07-3-mc",
+    "lessonId": "07-3-binary-search-tree",
+    "type": "multiple_choice",
+    "title": "BST 删除度为 2 节点",
+    "prompt": "删除拥有左右两个子节点的 BST 节点时，最常用的合法替代节点是？",
+    "options": [
+      {
+        "id": "a",
+        "text": "右子树中的最小节点（中序后继）或左子树中的最大节点"
+      },
+      {
+        "id": "b",
+        "text": "直接把右子节点整体提拔上来并丢弃左子树",
+        "wrongReason": "这样会丢失整个左子树数据。"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "用中序后继（右子树最小值）覆盖被删节点值，既大于所有左子树节点又小于其余右子树节点。"
+  }
+]

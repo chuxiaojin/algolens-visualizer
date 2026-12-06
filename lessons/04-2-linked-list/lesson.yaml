@@ -1,0 +1,36 @@
+id: 04-2-linked-list
+stage: stage-2
+title: 4.2 链表（单向/双向/环形）
+chapterTag: 第 4 章
+isOptional: false
+prerequisites:
+  - 04-1-array-and-list
+defaultLanguage: cpp
+supportsMemoryView: true
+presets:
+  - id: default
+    name: 标准链表 [1, 3, 2, 5]
+    input:
+      nums:
+        - 1
+        - 3
+        - 2
+        - 5
+      insertVal: 9
+controls:
+  - key: listMode
+    label: 链表形态
+    type: select
+    options:
+      - label: 单向链表
+        value: singly
+      - label: 双向链表
+        value: doubly
+      - label: 环形链表
+        value: circular
+    defaultValue: singly
+faultToggles:
+  - id: wrongPointerOrder
+    label: 错误顺序：先断前驱 n0->next = P
+    description: 模拟未先连接后继就直接修改前驱指针造成的孤岛内存泄漏
+    defaultValue: false

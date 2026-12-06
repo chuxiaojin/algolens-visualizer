@@ -1,0 +1,22 @@
+[
+  {
+    "id": "ex-03-1-mc",
+    "lessonId": "03-1-number-encoding",
+    "type": "multiple_choice",
+    "title": "补码优势辨析",
+    "prompt": "计算机采用补码而非原码存储有符号整数的核心原因是？",
+    "options": [
+      {
+        "id": "a",
+        "text": "消除了 +0/-0 歧义，并让减法可以复用硬件加法器电路"
+      },
+      {
+        "id": "b",
+        "text": "补码能比原码节省一半存储位数",
+        "wrongReason": "两者都占用相同的 8/32 位宽度。"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "补码统一了加减法电路（例如 -1 + 1 自然溢出归零），且多表示一个最小负数 -128。"
+  }
+]

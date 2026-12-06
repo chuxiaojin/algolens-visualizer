@@ -1,0 +1,24 @@
+id: 04-3-memory-and-cache
+stage: stage-2
+title: 4.3 内存布局与 CPU 缓存局部性
+chapterTag: 第 4 章 · 选学
+isOptional: true
+prerequisites:
+  - 04-2-linked-list
+defaultLanguage: cpp
+supportsMemoryView: false
+presets:
+  - id: default
+    name: 标准缓存行对比
+    input: {}
+controls:
+  - key: structure
+    label: 对比结构
+    type: select
+    options:
+      - label: 连续数组 (高 Cache Hit)
+        value: array
+      - label: 离散链表 (频繁 Cache Miss)
+        value: linked_list
+    defaultValue: array
+faultToggles: []

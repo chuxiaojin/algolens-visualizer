@@ -1,0 +1,23 @@
+[
+  {
+    "id": "ex-11-1-manip",
+    "lessonId": "11-1-ten-sorting-algorithms",
+    "type": "interactive_manipulation",
+    "title": "动手推演：完成一次冒泡交换",
+    "prompt": "请点击下方待排序数组中当前逆序的相邻两个元素完成一次交换操作！",
+    "manipulationMode": "swap_array",
+    "manipulationData": {
+      "initial": [
+        4,
+        1,
+        7,
+        2
+      ],
+      "expectedPair": [
+        "0",
+        "1"
+      ]
+    },
+    "explanation": "4 > 1 构成逆序，交换下标 0 与 1 后变为 [1, 4, 7, 2]。"
+  }
+]

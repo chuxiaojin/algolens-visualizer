@@ -1,0 +1,36 @@
+id: 13-1-backtracking
+stage: stage-6b
+title: 13.1 回溯算法（N 皇后与全排列）
+chapterTag: 第 13 章
+isOptional: false
+prerequisites:
+  - 12-1-divide-and-conquer
+defaultLanguage: cpp
+supportsMemoryView: false
+presets:
+  - id: default
+    name: 4 皇后 / 排列 [1,2,3] / 子集和 9
+    input:
+      n: 4
+      nums:
+        - 1
+        - 2
+        - 3
+      target: 6
+controls:
+  - key: problem
+    label: 经典问题
+    type: select
+    options:
+      - label: N 皇后棋盘冲突剪枝
+        value: n_queens
+      - label: 全排列决策树
+        value: permutations
+      - label: 子集和（排序+和超界剪枝）
+        value: subset_sum
+    defaultValue: n_queens
+faultToggles:
+  - id: disablePruning
+    label: 关闭冲突剪枝（观察无效分支暴涨）
+    description: 仅用于对比剪枝前后的状态搜索空间差异
+    defaultValue: false

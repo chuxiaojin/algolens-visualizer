@@ -1,0 +1,79 @@
+id: 11-1-ten-sorting-algorithms
+stage: stage-6a
+title: 11.1 十大经典排序与稳定性
+chapterTag: 第 11 章
+isOptional: false
+prerequisites:
+  - 08-1-heap-and-topk
+  - 10-1-binary-search
+defaultLanguage: cpp
+supportsMemoryView: false
+presets:
+  - id: default
+    name: 含重复元素 [4,5,1,5,2,7,3]
+    input:
+      nums:
+        - 4
+        - 5
+        - 1
+        - 5
+        - 2
+        - 7
+        - 3
+  - id: reversed
+    name: 完全逆序（测快排退化）
+    isEdgeCase: true
+    input:
+      nums:
+        - 7
+        - 6
+        - 5
+        - 4
+        - 3
+        - 2
+        - 1
+  - id: radix-set
+    name: 两位数基数测试 [32, 15, 21, 12, 45]
+    input:
+      nums:
+        - 32
+        - 15
+        - 21
+        - 12
+        - 45
+controls:
+  - key: algorithm
+    label: 排序算法
+    type: select
+    options:
+      - label: 快速排序 (Quick Sort)
+        value: quick
+      - label: 归并排序 (Merge Sort)
+        value: merge
+      - label: 堆排序 (Heap Sort)
+        value: heap
+      - label: 插入排序 (Insertion Sort)
+        value: insertion
+      - label: 冒泡排序 (Bubble Sort)
+        value: bubble
+      - label: 选择排序 (Selection Sort)
+        value: selection
+      - label: 希尔排序 (Shell Sort)
+        value: shell
+      - label: 计数排序 (Counting Sort)
+        value: counting
+      - label: 桶排序 (Bucket Sort)
+        value: bucket
+      - label: 基数排序 (Radix Sort)
+        value: radix
+    defaultValue: quick
+  - key: pivotStrategy
+    label: 快排基准选择
+    type: select
+    options:
+      - label: 首元素基准 (有序会退化)
+        value: first
+      - label: 三数取中优化 (防退化)
+        value: median3
+    defaultValue: first
+faultToggles: []

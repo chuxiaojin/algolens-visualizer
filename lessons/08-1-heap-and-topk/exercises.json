@@ -1,0 +1,22 @@
+[
+  {
+    "id": "ex-08-1-mc",
+    "lessonId": "08-1-heap-and-topk",
+    "type": "multiple_choice",
+    "title": "Top-k 堆选型陷阱",
+    "prompt": "从 100 万个数字中找出最大的前 10 个元素，应该维护一个容量为 10 的什么堆？",
+    "options": [
+      {
+        "id": "a",
+        "text": "小顶堆（堆顶即第 10 大的守门门槛，大于堆顶才替换入堆）"
+      },
+      {
+        "id": "b",
+        "text": "大顶堆",
+        "wrongReason": "大顶堆堆顶是当前最大值，无法 O(1) 淘汰第 10 名之外的较小元素。"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "求前 K 大用小顶堆，求前 K 小用大顶堆——门槛守门员总是位于堆顶！"
+  }
+]

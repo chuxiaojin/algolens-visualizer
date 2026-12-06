@@ -1,0 +1,59 @@
+id: 14-1-dynamic-programming
+stage: stage-6b
+title: 14.1 动态规划（0-1 背包四阶段演进）
+chapterTag: 第 14 章 · 旗舰专题
+isOptional: false
+prerequisites:
+  - 13-1-backtracking
+defaultLanguage: cpp
+supportsMemoryView: false
+presets:
+  - id: default
+    name: 经典背包 cap=5, w=[1,2,3], v=[5,11,15]
+    input:
+      cap: 5
+      wgt:
+        - 1
+        - 2
+        - 3
+      val:
+        - 5
+        - 11
+        - 15
+      s: bag
+      t: pack
+  - id: cap6
+    name: 扩展容量 cap=6, w=[2,3,4], v=[6,10,12]
+    input:
+      cap: 6
+      wgt:
+        - 2
+        - 3
+        - 4
+      val:
+        - 6
+        - 10
+        - 12
+      s: horse
+      t: ros
+controls:
+  - key: dpStage
+    label: 四阶段演进与案例
+    type: select
+    options:
+      - label: "阶段 3: 二维 DP 表 + 来源箭头 + 回溯"
+        value: dp_2d
+      - label: "阶段 4: 一维滚动数组优化"
+        value: dp_1d
+      - label: "阶段 1: 暴力递归树 (看重叠子问题)"
+        value: recursive_tree
+      - label: "阶段 2: 记忆化搜索 (缓存飞线)"
+        value: memo
+      - label: "扩展案例: 编辑距离二维 DP 表"
+        value: edit_distance
+    defaultValue: dp_2d
+faultToggles:
+  - id: forwardOrderBug
+    label: 一维背包改用正序遍历 (退化为完全背包)
+    description: 模拟将 for (c=cap; c>=1; c--) 错改成正序 c=1..cap，观察同一物品被重复累加！
+    defaultValue: false

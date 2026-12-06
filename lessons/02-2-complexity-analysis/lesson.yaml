@@ -1,0 +1,31 @@
+id: 02-2-complexity-analysis
+stage: stage-1
+title: 2.2 时间与空间复杂度
+chapterTag: 第 2 章
+isOptional: false
+prerequisites:
+  - 02-1-iteration-vs-recursion
+defaultLanguage: cpp
+supportsMemoryView: false
+presets:
+  - id: default
+    name: 默认规模 n=5
+    input:
+      n: 5
+  - id: large
+    name: 较大规模 n=8
+    input:
+      n: 8
+controls:
+  - key: pattern
+    label: 循环结构类型
+    type: select
+    options:
+      - label: 双层嵌套 O(n²)
+        value: quadratic
+      - label: 单层线性 O(n)
+        value: linear
+      - label: 倍增对数 O(log n)
+        value: doubling
+    defaultValue: quadratic
+faultToggles: []

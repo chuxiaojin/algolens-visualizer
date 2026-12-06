@@ -1,0 +1,12 @@
+[
+  {
+    "id": "ex-07-1-predict",
+    "lessonId": "07-1-binary-tree-traversal",
+    "type": "predict_next_step",
+    "title": "预测下一步：中序遍历首个记录节点",
+    "prompt": "在满二叉树 [1, 2, 3, 4, 5, 6, 7] 的中序遍历中，第 1 个被写入输出序列的节点是哪个？请点击画布对应节点！",
+    "targetSceneId": "bt-traversal",
+    "expectedTargetId": "tn_3",
+    "explanation": "中序遍历先一路深入最左下方，直到节点 4（下标 tn_3）无左子树时才首次记录 4。"
+  }
+]

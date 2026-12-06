@@ -1,0 +1,22 @@
+[
+  {
+    "id": "ex-04-1-mc",
+    "lessonId": "04-1-array-and-list",
+    "type": "multiple_choice",
+    "title": "动态数组右移方向",
+    "prompt": "在长度为 n 的数组中向 index 位置插入元素时，必须按什么顺序移动后续元素？",
+    "options": [
+      {
+        "id": "a",
+        "text": "从末尾向 index 倒序右移，避免覆盖尚未搬移的元素"
+      },
+      {
+        "id": "b",
+        "text": "从 index 向末尾正序右移",
+        "wrongReason": "正序会把 nums[index] 覆盖到 nums[index+1]，导致后续所有元素都变成同一个值。"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "只有从后向前搬移，才能腾出目标位置同时保留原有数据。"
+  }
+]

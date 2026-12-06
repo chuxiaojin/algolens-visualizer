@@ -1,0 +1,32 @@
+[
+  {
+    "id": "ex-07-4-manip",
+    "lessonId": "07-4-avl-tree",
+    "type": "interactive_manipulation",
+    "title": "动手推演：选择 AVL 旋转策略",
+    "prompt": "当节点 30 的平衡因子 bf = +2（左偏），且其左子节点 10 的 bf = -1（右偏）时，属于哪种失衡类型？请选择正确旋转方案！",
+    "manipulationMode": "choose_rotation",
+    "manipulationData": {
+      "choices": [
+        {
+          "id": "ll",
+          "label": "LL型：直接右旋"
+        },
+        {
+          "id": "lr",
+          "label": "LR型：先对左子节点左旋，再对失衡节点右旋"
+        },
+        {
+          "id": "rr",
+          "label": "RR型：直接左旋"
+        },
+        {
+          "id": "rl",
+          "label": "RL型：先对右子节点右旋，再对失衡节点左旋"
+        }
+      ],
+      "correctChoice": "lr"
+    },
+    "explanation": "父节点左偏 (bf > 1) 且左子节点右偏 (bf < 0) 构成 LR 折线，需先左子节点左旋转化为 LL，再右旋。"
+  }
+]

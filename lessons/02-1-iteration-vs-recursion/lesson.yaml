@@ -1,0 +1,34 @@
+id: 02-1-iteration-vs-recursion
+stage: stage-1
+title: 2.1 迭代 vs 递归与调用栈
+chapterTag: 第 2 章
+isOptional: false
+prerequisites: []
+defaultLanguage: cpp
+supportsMemoryView: true
+presets:
+  - id: default
+    name: 递归求和 n=4
+    input:
+      n: 4
+  - id: deep
+    name: 深递归 n=6
+    input:
+      n: 6
+controls:
+  - key: mode
+    label: 执行模型
+    type: select
+    options:
+      - label: 普通递归求和
+        value: recursion
+      - label: 迭代循环求和
+        value: iteration
+      - label: 斐波那契递归树
+        value: fibonacci
+    defaultValue: recursion
+faultToggles:
+  - id: missingBaseCase
+    label: 忘记终止条件 (触发栈溢出)
+    description: 模拟缺少 if (n == 1) return 1 时的无限建帧现象
+    defaultValue: false

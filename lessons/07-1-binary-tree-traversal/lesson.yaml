@@ -1,0 +1,49 @@
+id: 07-1-binary-tree-traversal
+stage: stage-4
+title: 7.1 二叉树与四种遍历
+chapterTag: 第 7 章
+isOptional: false
+prerequisites:
+  - 02-1-iteration-vs-recursion
+  - 05-1-stack-queue-deque
+defaultLanguage: cpp
+supportsMemoryView: false
+presets:
+  - id: default
+    name: 满二叉树 [1..7]
+    input:
+      tree:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+  - id: sparse
+    name: 带空缺树 [1,2,3,null,5,6]
+    isEdgeCase: true
+    input:
+      tree:
+        - 1
+        - 2
+        - 3
+        - null
+        - 5
+        - 6
+        - null
+controls:
+  - key: order
+    label: 遍历方式
+    type: select
+    options:
+      - label: 前序遍历 (根-左-右)
+        value: pre
+      - label: 中序遍历 (左-根-右)
+        value: in
+      - label: 后序遍历 (左-右-根)
+        value: post
+      - label: 层序遍历 (广度队列)
+        value: level
+    defaultValue: pre
+faultToggles: []

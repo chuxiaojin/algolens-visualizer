@@ -1,0 +1,22 @@
+[
+  {
+    "id": "ex-06-1-mc",
+    "lessonId": "06-1-hash-table",
+    "type": "multiple_choice",
+    "title": "Tombstone 墓碑作用",
+    "prompt": "在开放寻址哈希表中，删除一个键值对时为什么要留下 TOMBSTONE 标记而不是直接设为 null？",
+    "options": [
+      {
+        "id": "a",
+        "text": "防止查找因冲突被探测放置到后方槽位的其他键时提前遇 null 终止"
+      },
+      {
+        "id": "b",
+        "text": "为了防止触发 Rehash 扩容",
+        "wrongReason": "墓碑仍占用探测路径，不用于阻止扩容。"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "查询遇到 null 会认为键不存在而停止，遇到 TOMBSTONE 则继续向后探测。"
+  }
+]

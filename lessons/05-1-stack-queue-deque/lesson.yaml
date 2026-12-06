@@ -1,0 +1,29 @@
+id: 05-1-stack-queue-deque
+stage: stage-2
+title: 5.1 栈、环形队列与双端队列
+chapterTag: 第 5 章
+isOptional: false
+prerequisites:
+  - 04-2-linked-list
+defaultLanguage: cpp
+supportsMemoryView: false
+presets:
+  - id: default
+    name: 入队与绕环 [10, 20, 30, 40]
+    input:
+      nums:
+        - 10
+        - 20
+        - 30
+        - 40
+controls:
+  - key: mode
+    label: 容器类型
+    type: select
+    options:
+      - label: 环形数组队列 (表盘绕环)
+        value: circular_queue
+      - label: 顺序栈 (LIFO)
+        value: stack
+    defaultValue: circular_queue
+faultToggles: []

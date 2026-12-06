@@ -1,0 +1,280 @@
+:root,
+[data-theme='light'] {
+  --bg-app: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --bg-code: #f8fafc;
+  --border-color: #cbd5e1;
+  --border-strong: #94a3b8;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  /* 第 11.1 节 统一可视化颜色语义规范表 - 浅色模式 */
+  --sem-default-bg: #e2e8f0;
+  --sem-default-border: #94a3b8;
+  --sem-default-text: #1e293b;
+
+  --sem-compare-bg: #dbeafe;
+  --sem-compare-border: #3b82f6;
+  --sem-compare-text: #1d4ed8;
+
+  --sem-swap-bg: #ffedd5;
+  --sem-swap-border: #f97316;
+  --sem-swap-text: #c2410c;
+
+  --sem-done-bg: #d1fae5;
+  --sem-done-border: #10b981;
+  --sem-done-text: #047857;
+
+  --sem-pivot-bg: #ede9fe;
+  --sem-pivot-border: #8b5cf6;
+  --sem-pivot-text: #6d28d9;
+
+  --sem-conflict-bg: #fee2e2;
+  --sem-conflict-border: #ef4444;
+  --sem-conflict-text: #b91c1c;
+
+  --sem-eliminated-bg: #cbd5e1;
+  --sem-eliminated-border: #94a3b8;
+  --sem-eliminated-text: #64748b;
+
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --code-active-line: rgba(59, 130, 246, 0.14);
+  --code-prev-line: rgba(148, 163, 184, 0.12);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+[data-theme='dark'] {
+  --bg-app: #0f172a;
+  --bg-surface: #1e293b;
+  --bg-subtle: #0b1220;
+  --bg-code: #0f172a;
+  --border-color: #334155;
+  --border-strong: #475569;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  /* 第 11.1 节 统一可视化颜色语义规范表 - 深色模式 */
+  --sem-default-bg: #334155;
+  --sem-default-border: #64748b;
+  --sem-default-text: #f1f5f9;
+
+  --sem-compare-bg: rgba(96, 165, 250, 0.2);
+  --sem-compare-border: #60a5fa;
+  --sem-compare-text: #93c5fd;
+
+  --sem-swap-bg: rgba(251, 146, 60, 0.22);
+  --sem-swap-border: #fb923c;
+  --sem-swap-text: #fdba74;
+
+  --sem-done-bg: rgba(52, 211, 153, 0.2);
+  --sem-done-border: #34d399;
+  --sem-done-text: #6ee7b7;
+
+  --sem-pivot-bg: rgba(167, 139, 250, 0.22);
+  --sem-pivot-border: #a78bfa;
+  --sem-pivot-text: #c4b5fd;
+
+  --sem-conflict-bg: rgba(248, 113, 113, 0.22);
+  --sem-conflict-border: #f87171;
+  --sem-conflict-text: #fca5a5;
+
+  --sem-eliminated-bg: #1e293b;
+  --sem-eliminated-border: #475569;
+  --sem-eliminated-text: #64748b;
+
+  --accent: #3b82f6;
+  --accent-hover: #60a5fa;
+  --code-active-line: rgba(96, 165, 250, 0.18);
+  --code-prev-line: rgba(148, 163, 184, 0.1);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+/* Okabe-Ito 色盲友好主题覆盖 (高对比色相 + 辅助图形编码) */
+[data-colorblind='true'] {
+  --sem-compare-border: #0072b2;
+  --sem-compare-bg: rgba(0, 114, 178, 0.2);
+  --sem-compare-text: #0072b2;
+
+  --sem-swap-border: #e69f00;
+  --sem-swap-bg: rgba(230, 159, 0, 0.22);
+  --sem-swap-text: #b45309;
+
+  --sem-done-border: #009e73;
+  --sem-done-bg: rgba(0, 158, 115, 0.2);
+  --sem-done-text: #007a59;
+
+  --sem-pivot-border: #cc79a7;
+  --sem-pivot-bg: rgba(204, 121, 167, 0.22);
+  --sem-pivot-text: #9d174d;
+
+  --sem-conflict-border: #d55e00;
+  --sem-conflict-bg: rgba(213, 94, 0, 0.22);
+  --sem-conflict-text: #c2410c;
+}
+
+[data-theme='dark'][data-colorblind='true'] {
+  --sem-compare-text: #56b4e9;
+  --sem-swap-text: #f0e442;
+  --sem-done-text: #4ade80;
+  --sem-pivot-text: #f472b6;
+  --sem-conflict-text: #fb923c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg-app);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mono,
+code,
+pre,
+.tabular-nums {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: #ffffff;
+}
+
+.btn-sm {
+  padding: 4px 9px;
+  font-size: 12px;
+  border-radius: 6px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* 语义纹理辅助类 (色盲友好) */
+.sem-hatch-conflict {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 5px,
+    rgba(239, 68, 68, 0.14) 5px,
+    rgba(239, 68, 68, 0.14) 10px
+  );
+}
+
+@keyframes diffFlash {
+  0% {
+    background-color: var(--sem-swap-bg);
+    transform: scale(1.03);
+  }
+  100% {
+    background-color: transparent;
+    transform: scale(1);
+  }
+}
+
+.diff-flash {
+  animation: diffFlash 0.65s ease-out;
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+/* 代码行高亮装饰器 (Monaco) */
+.monaco-active-line-deco {
+  background: var(--code-active-line) !important;
+  border-left: 3px solid var(--sem-compare-border);
+}
+.monaco-prev-line-deco {
+  background: var(--code-prev-line) !important;
+}
+.monaco-bug-line-deco {
+  background: rgba(239, 68, 68, 0.16) !important;
+  border-left: 3px solid var(--sem-conflict-border);
+}
+.monaco-active-glyph {
+  width: 0;
+  height: 0;
+  margin-left: 4px;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 8px solid var(--sem-compare-border);
+}

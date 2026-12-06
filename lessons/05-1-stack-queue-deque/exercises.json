@@ -1,0 +1,19 @@
+[
+  {
+    "id": "ex-05-1-fill",
+    "lessonId": "05-1-stack-queue-deque",
+    "type": "code_fill",
+    "title": "关键行填空：环形队列队尾下标",
+    "prompt": "已知队首下标 front、当前元素数 queSize 和容量 capacity，请补全队尾新元素插入下标 rear 的计算式：",
+    "language": "cpp",
+    "codeBefore": "if (queSize == capacity) return;",
+    "codeAfter": "nums[rear] = num;",
+    "placeholder": "int rear = ...;",
+    "acceptedAnswers": [
+      "int rear = (front + queSize) % capacity;",
+      "int rear=(front+queSize)%capacity;",
+      "(front + queSize) % capacity"
+    ],
+    "explanation": "通过 (front + queSize) % capacity 取模运算，当指针越过数组末尾时自动绕回到下标 0。"
+  }
+]

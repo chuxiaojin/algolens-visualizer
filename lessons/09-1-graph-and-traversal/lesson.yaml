@@ -1,0 +1,29 @@
+id: 09-1-graph-and-traversal
+stage: stage-5
+title: 9.1 图的表示与 BFS / DFS 遍历
+chapterTag: 第 9 章
+isOptional: false
+prerequisites:
+  - 05-1-stack-queue-deque
+  - 07-1-binary-tree-traversal
+defaultLanguage: cpp
+supportsMemoryView: false
+presets:
+  - id: default
+    name: 标准 6 顶点含环网络
+    input: {}
+controls:
+  - key: traversal
+    label: 遍历算法
+    type: select
+    options:
+      - label: 广度优先遍历 BFS (队列)
+        value: bfs
+      - label: 深度优先遍历 DFS (递归栈)
+        value: dfs
+    defaultValue: bfs
+faultToggles:
+  - id: disableVisited
+    label: 关闭 visited 去重集合（观察环路死循环）
+    description: 模拟遍历有环图时忘记记录已访问顶点导致的无限循环
+    defaultValue: false

@@ -1,0 +1,36 @@
+id: 15-1-greedy
+stage: stage-6b
+title: 15.1 贪心算法与失效反例
+chapterTag: 第 15 章
+isOptional: false
+prerequisites:
+  - 14-1-dynamic-programming
+defaultLanguage: cpp
+supportsMemoryView: false
+presets:
+  - id: default
+    name: 接水柱高 [3,8,5,2,7,7,3,4]
+    input:
+      heights:
+        - 3
+        - 8
+        - 5
+        - 2
+        - 7
+        - 7
+        - 3
+        - 4
+      cap: 50
+controls:
+  - key: problem
+    label: 贪心模型
+    type: select
+    options:
+      - label: 最大容量 (接水双指针)
+        value: water_container
+      - label: 分数背包 (按性价比切割)
+        value: fractional_knapsack
+      - label: 硬币 [1,3,4] 贪心失效反例台
+        value: coin_counterexample
+    defaultValue: water_container
+faultToggles: []

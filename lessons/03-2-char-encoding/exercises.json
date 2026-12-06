@@ -1,0 +1,22 @@
+[
+  {
+    "id": "ex-03-2-mc",
+    "lessonId": "03-2-char-encoding",
+    "type": "multiple_choice",
+    "title": "UTF-8 变长特性",
+    "prompt": "在 UTF-8 编码下，字符串 \"A中🚀\" 的三个字符分别占用多少字节？",
+    "options": [
+      {
+        "id": "a",
+        "text": "A 占 1 字节，中占 3 字节，🚀 占 4 字节"
+      },
+      {
+        "id": "b",
+        "text": "全部固定占 2 字节",
+        "wrongReason": "UTF-8 是变长编码（1~4字节），ASCII 只需 1 字节而 Emoji 需 4 字节。"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "UTF-8 兼顾 ASCII 单字节兼容与全球字符及 Emoji 扩展，使用 1~4 字节变长前缀模板。"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "ex-02-2-mc",
+    "lessonId": "02-2-complexity-analysis",
+    "type": "multiple_choice",
+    "title": "复杂度辨析",
+    "prompt": "以下哪段循环的时间复杂度是 O(log n) 而不是 O(n)？",
+    "options": [
+      {
+        "id": "a",
+        "text": "for (int i = 1; i < n; i *= 2)"
+      },
+      {
+        "id": "b",
+        "text": "for (int i = 0; i < n; i += 2)",
+        "wrongReason": "步长为常数 +2 仍执行 n/2 次，属于 O(n)。"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "每次循环 i 乘以 2，到达 n 只需 log₂(n) 步。"
+  }
+]

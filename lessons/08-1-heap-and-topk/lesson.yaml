@@ -1,0 +1,33 @@
+id: 08-1-heap-and-topk
+stage: stage-4
+title: 8.1 堆与 Top-k 问题
+chapterTag: 第 8 章
+isOptional: false
+prerequisites:
+  - 07-2-binary-tree-array
+defaultLanguage: cpp
+supportsMemoryView: false
+presets:
+  - id: default
+    name: 建堆序列 [3,9,2,1,4,8,6]
+    input:
+      nums:
+        - 3
+        - 9
+        - 2
+        - 1
+        - 4
+        - 8
+        - 6
+      k: 3
+controls:
+  - key: mode
+    label: 实验模式
+    type: select
+    options:
+      - label: 自底向上建大顶堆 O(n)
+        value: heapify
+      - label: Top-k 前 K 大（小顶堆过滤器）
+        value: topk
+    defaultValue: heapify
+faultToggles: []

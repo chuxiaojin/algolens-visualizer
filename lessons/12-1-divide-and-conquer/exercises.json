@@ -1,0 +1,22 @@
+[
+  {
+    "id": "ex-12-1-mc",
+    "lessonId": "12-1-divide-and-conquer",
+    "type": "multiple_choice",
+    "title": "汉诺塔复杂度",
+    "prompt": "移动 n 个圆盘的汉诺塔问题，最少移动步数的时间复杂度是？",
+    "options": [
+      {
+        "id": "a",
+        "text": "O(2ⁿ)，因为每个 f(n) 裂变为两个 f(n-1) 子问题"
+      },
+      {
+        "id": "b",
+        "text": "O(n²)",
+        "wrongReason": "递推式 T(n) = 2T(n-1) + 1 解得 2ⁿ - 1。"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "汉诺塔最优解需要 2ⁿ - 1 步。"
+  }
+]

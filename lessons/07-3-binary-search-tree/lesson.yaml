@@ -1,0 +1,35 @@
+id: 07-3-binary-search-tree
+stage: stage-4
+title: 7.3 二叉搜索树 (BST)
+chapterTag: 第 7 章
+isOptional: false
+prerequisites:
+  - 07-1-binary-tree-traversal
+defaultLanguage: cpp
+supportsMemoryView: false
+presets:
+  - id: default
+    name: 平衡插入与删除节点 4
+    input:
+      nums:
+        - 8
+        - 4
+        - 12
+        - 2
+        - 6
+        - 10
+        - 14
+      deleteVal: 4
+  - id: skewed
+    name: 有序序列退化为链表 [1..5]
+    isEdgeCase: true
+    input:
+      nums:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+      deleteVal: 99
+controls: []
+faultToggles: []

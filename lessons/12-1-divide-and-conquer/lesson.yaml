@@ -1,0 +1,25 @@
+id: 12-1-divide-and-conquer
+stage: stage-6b
+title: 12.1 分治算法（汉诺塔与构建二叉树）
+chapterTag: 第 12 章
+isOptional: false
+prerequisites:
+  - 11-1-ten-sorting-algorithms
+defaultLanguage: cpp
+supportsMemoryView: false
+presets:
+  - id: default
+    name: 汉诺塔 n=3
+    input:
+      n: 3
+controls:
+  - key: mode
+    label: 分治案例
+    type: select
+    options:
+      - label: 汉诺塔三柱分治
+        value: hanoi
+      - label: 前序+中序构建二叉树
+        value: build_tree
+    defaultValue: hanoi
+faultToggles: []

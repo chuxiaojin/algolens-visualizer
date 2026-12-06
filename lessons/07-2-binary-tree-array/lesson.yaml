@@ -1,0 +1,23 @@
+id: 07-2-binary-tree-array
+stage: stage-4
+title: 7.2 二叉树的数组表示
+chapterTag: 第 7 章
+isOptional: false
+prerequisites:
+  - 07-1-binary-tree-traversal
+defaultLanguage: cpp
+supportsMemoryView: false
+presets:
+  - id: default
+    name: 含空位树 [1,2,3,4,null,6,7]
+    input:
+      tree:
+        - 1
+        - 2
+        - 3
+        - 4
+        - null
+        - 6
+        - 7
+controls: []
+faultToggles: []

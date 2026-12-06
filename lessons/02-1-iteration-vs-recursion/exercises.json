@@ -1,0 +1,22 @@
+[
+  {
+    "id": "ex-02-1-mc",
+    "lessonId": "02-1-iteration-vs-recursion",
+    "type": "multiple_choice",
+    "title": "概念辨析：递归栈帧独立性",
+    "prompt": "当递归调用 recur(4) -> recur(3) -> recur(2) 时，每一层的局部变量 n 是否共享内存？",
+    "options": [
+      {
+        "id": "a",
+        "text": "不共享，每次调用都会在调用栈压入独立的新栈帧存放各自的 n"
+      },
+      {
+        "id": "b",
+        "text": "共享同一个全局 n，内层修改会覆盖外层",
+        "wrongReason": "若共享同一变量，归来时外层就无法恢复自己的 n 了。"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "每次函数调用都会创建独立的栈帧（Stack Frame），保存本层的实参与局部变量。"
+  }
+]

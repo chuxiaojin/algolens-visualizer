@@ -1,0 +1,20 @@
+id: 03-2-char-encoding
+stage: stage-1
+title: 3.2 字符编码（Unicode / UTF-8）
+chapterTag: 第 3 章 · 选学
+isOptional: true
+prerequisites:
+  - 03-1-number-encoding
+defaultLanguage: cpp
+supportsMemoryView: false
+presets:
+  - id: default
+    name: 混合文本 Hi中🚀
+    input:
+      text: Hi中🚀
+  - id: cn
+    name: 纯中文 算法
+    input:
+      text: 算法
+controls: []
+faultToggles: []

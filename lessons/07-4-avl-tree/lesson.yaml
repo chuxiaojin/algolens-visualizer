@@ -1,0 +1,29 @@
+id: 07-4-avl-tree
+stage: stage-4
+title: 7.4 AVL 平衡二叉树与旋转
+chapterTag: 第 7 章 · 选学
+isOptional: true
+prerequisites:
+  - 07-3-binary-search-tree
+defaultLanguage: cpp
+supportsMemoryView: false
+presets:
+  - id: default
+    name: 触发 RR 与 RL 旋转 [10,20,30,25,22]
+    input:
+      nums:
+        - 10
+        - 20
+        - 30
+        - 25
+        - 22
+  - id: lr
+    name: 触发 LR 双旋 [30,10,20]
+    isEdgeCase: true
+    input:
+      nums:
+        - 30
+        - 10
+        - 20
+controls: []
+faultToggles: []

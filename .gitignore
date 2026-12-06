@@ -1,0 +1,26 @@
+# Dependencies & build artifacts
+node_modules/
+_work/
+dist/
+
+# Environment & secrets
+.env
+.env.*
+
+# Logs & local databases
+*.log
+*.sqlite
+*.sqlite-*
+*.db
+
+# Native sandbox compiled binaries & Python bytecode
+*.exe
+*.obj
+*.pdb
+__pycache__/
+*.pyc
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.idea/

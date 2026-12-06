@@ -1,0 +1,26 @@
+id: 03-1-number-encoding
+stage: stage-1
+title: 3.1 数字编码（原码/反码/补码）
+chapterTag: 第 3 章 · 选学
+isOptional: true
+prerequisites:
+  - 02-2-complexity-analysis
+defaultLanguage: cpp
+supportsMemoryView: false
+presets:
+  - id: default
+    name: 负数 -5 编码过程
+    input:
+      num: -5
+  - id: edge-min
+    name: 边界 -128
+    isEdgeCase: true
+    input:
+      num: -128
+  - id: neg1
+    name: 特殊值 -1
+    isEdgeCase: true
+    input:
+      num: -1
+controls: []
+faultToggles: []

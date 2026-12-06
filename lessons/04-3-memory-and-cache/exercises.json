@@ -1,0 +1,22 @@
+[
+  {
+    "id": "ex-04-3-mc",
+    "lessonId": "04-3-memory-and-cache",
+    "type": "multiple_choice",
+    "title": "缓存局部性理解",
+    "prompt": "CPU 遍历连续数组时比遍历离散链表更快，最根本的硬件原因是？",
+    "options": [
+      {
+        "id": "a",
+        "text": "空间局部性：数组连续排列，Cache Line 一次预取可连续命中后续元素"
+      },
+      {
+        "id": "b",
+        "text": "数组不需要循环变量递增",
+        "wrongReason": "两者都需要循环推进。"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "CPU 缓存行会一次性将相邻的连续内存块加载进 L1 Cache，链表节点分散在堆空间导致频繁 Cache Miss。"
+  }
+]

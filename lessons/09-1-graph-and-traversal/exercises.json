@@ -1,0 +1,22 @@
+[
+  {
+    "id": "ex-09-1-mc",
+    "lessonId": "09-1-graph-and-traversal",
+    "type": "multiple_choice",
+    "title": "BFS visited 标记时机",
+    "prompt": "图的 BFS 遍历中，节点应该在什么时候加入 visited 集合？",
+    "options": [
+      {
+        "id": "a",
+        "text": "准备入队时立即标记，防止同层多个邻居重复把它塞进队列"
+      },
+      {
+        "id": "b",
+        "text": "等到出队访问时再标记",
+        "wrongReason": "在稠密图中会导致同一个节点被多次入队，性能暴跌。"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "入队即标记 visited 可保证每个顶点最多入队一次。"
+  }
+]
