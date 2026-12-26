@@ -22,7 +22,8 @@ export const DataConfigurator: React.FC<DataConfiguratorProps> = ({
   onChangeControl,
   onToggleFault,
 }) => {
-  const { recordParticipation } = useAppStore();
+  const { recordParticipation, learningMode } = useAppStore();
+  const isBeginner = learningMode === 'beginner';
   const [jsonText, setJsonText] = useState(JSON.stringify(currentInput));
   const [quickArrayText, setQuickArrayText] = useState(
     Array.isArray(currentInput.nums)
@@ -138,8 +139,8 @@ export const DataConfigurator: React.FC<DataConfiguratorProps> = ({
                 onApplyInput(p.input);
               }}
             >
-              {p.isEdgeCase ? '⚡ ' : ''}
               {p.name}
+              {p.isEdgeCase ? '（边界）' : ''}
             </button>
           ))}
         </div>
@@ -171,28 +172,30 @@ export const DataConfigurator: React.FC<DataConfiguratorProps> = ({
           </div>
         )}
 
-        <details style={{ marginTop: 8 }}>
-          <summary style={{ fontSize: 11, color: 'var(--text-muted)', cursor: 'pointer' }}>高级：JSON 原始输入编辑</summary>
-          <textarea
-            value={jsonText}
-            onChange={(e) => setJsonText(e.target.value)}
-            rows={2}
-            className="mono"
-            style={{
-              width: '100%',
-              marginTop: 6,
-              padding: 6,
-              borderRadius: 7,
-              border: '1px solid var(--border-color)',
-              background: 'var(--bg-subtle)',
-              color: 'var(--text-primary)',
-              fontSize: 11,
-            }}
-          />
-          <button type="button" className="btn btn-sm" onClick={applyCustomJson} style={{ marginTop: 4 }}>
-            校验并注入 JSON
-          </button>
-        </details>
+        {!isBeginner && (
+          <details style={{ marginTop: 8 }}>
+            <summary style={{ fontSize: 11, color: 'var(--text-muted)', cursor: 'pointer' }}>高级：JSON 原始输入编辑</summary>
+            <textarea
+              value={jsonText}
+              onChange={(e) => setJsonText(e.target.value)}
+              rows={2}
+              className="mono"
+              style={{
+                width: '100%',
+                marginTop: 6,
+                padding: 6,
+                borderRadius: 7,
+                border: '1px solid var(--border-color)',
+                background: 'var(--bg-subtle)',
+                color: 'var(--text-primary)',
+                fontSize: 11,
+              }}
+            />
+            <button type="button" className="btn btn-sm" onClick={applyCustomJson} style={{ marginTop: 4 }}>
+              校验并注入 JSON
+            </button>
+          </details>
+        )}
 
         {errorMsg && (
           <div style={{ marginTop: 6, fontSize: 11, color: 'var(--sem-conflict-text)', fontWeight: 600 }}>
@@ -211,9 +214,9 @@ export const DataConfigurator: React.FC<DataConfiguratorProps> = ({
             background: 'var(--bg-surface)',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, fontWeight: 700, color: 'var(--sem-conflict-text)', marginBottom: 6 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12.5, fontWeight: 600, color: 'var(--sem-conflict-text)', marginBottom: 6 }}>
             <AlertTriangle size={14} />
-            破坏性反例实验开关
+            {isBeginner ? '边界与错误对照' : '破坏性反例实验开关'}
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
             {lesson.faultToggles.map((ft) => (

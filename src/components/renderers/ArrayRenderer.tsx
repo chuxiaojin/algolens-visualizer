@@ -161,14 +161,14 @@ export const ArrayRenderer: React.FC<ArrayRendererProps> = ({
 
   return (
     <div style={{ padding: 10 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8, flexWrap: 'wrap', gap: 6 }}>
-        <strong style={{ fontSize: 13 }}>{scene.title}</strong>
-        <div style={{ display: 'flex', gap: 4 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, flexWrap: 'wrap', gap: 6 }}>
+        <strong style={{ fontSize: 14 }}>{scene.title}</strong>
+        <div className="segmented-control">
           {(['boxes', 'bars', 'dual'] as const).map((m) => (
             <button
               key={m}
               type="button"
-              className={`btn btn-sm ${effectiveMode === m ? 'btn-primary' : ''}`}
+              className={`segmented-item ${effectiveMode === m ? 'segmented-item-active' : ''}`}
               onClick={() => setViewSwitch(m)}
             >
               {m === 'boxes' ? '格子' : m === 'bars' ? '柱状' : '双视图'}
@@ -266,7 +266,7 @@ export const ArrayRenderer: React.FC<ArrayRendererProps> = ({
                 return (
                   <div
                     key={`tptr_${item.id}`}
-                    style={{ width: 54, display: 'flex', justifyContent: 'center', gap: 2, flexWrap: 'wrap' }}
+                    style={{ width: 58, display: 'flex', justifyContent: 'center', gap: 2, flexWrap: 'wrap' }}
                   >
                     {topPtrs.map((p) => {
                       const pSpec = SEMANTIC_STYLE_MAP[p.color ?? 'pivot'];
@@ -315,22 +315,26 @@ export const ArrayRenderer: React.FC<ArrayRendererProps> = ({
                     }}
                     className={`mono ${item.state === 'conflict' ? 'sem-hatch-conflict' : ''}`}
                     style={{
-                      width: 54,
-                      height: 54,
-                      borderRadius: 10,
+                      width: 58,
+                      height: 58,
+                      borderRadius: 12,
                       background: spec.bg,
                       border: `${isSelectedManip ? 3 : spec.borderWidth}px ${spec.borderStyle} ${
                         isSelectedManip || isHovered ? 'var(--accent)' : spec.border
                       }`,
                       color: spec.text,
-                      opacity: inRange ? (spec.opacity ?? 1) : 0.38,
+                      opacity: inRange ? (spec.opacity ?? 1) : 0.36,
                       display: 'flex',
                       flexDirection: 'column',
                       alignItems: 'center',
                       justifyContent: 'center',
                       position: 'relative',
                       cursor: predictMode || onManipulationSelect ? 'pointer' : 'default',
-                      boxShadow: isHovered ? '0 0 0 2px var(--accent)' : undefined,
+                      boxShadow: isHovered
+                        ? '0 0 0 3px var(--accent-soft-border), var(--shadow-md)'
+                        : predictMode
+                        ? '0 2px 8px rgba(139, 92, 246, 0.16)'
+                        : 'var(--shadow-sm)',
                     }}
                   >
                     {spec.badgeText && (
@@ -382,7 +386,7 @@ export const ArrayRenderer: React.FC<ArrayRendererProps> = ({
                   (p) => p.index === idx && p.position === 'bottom'
                 );
                 return (
-                  <div key={`idx_${item.id}`} style={{ width: 54, textAlign: 'center' }}>
+                  <div key={`idx_${item.id}`} style={{ width: 58, textAlign: 'center' }}>
                     {range && (
                       <div
                         style={{

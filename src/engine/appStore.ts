@@ -9,9 +9,11 @@ import {
 import { LanguageId } from '../types/trace';
 
 export type AppPage = 'home' | 'path' | 'workbench' | 'lab' | 'quiz' | 'profile';
+export type LearningMode = 'beginner' | 'pro';
 
 interface AppState {
   currentPage: AppPage;
+  learningMode: LearningMode;
   activeLessonId: string;
   activePresetId: string;
   pendingRestoreStepIndex: number | null;
@@ -26,6 +28,8 @@ interface AppState {
   nativeSandboxEnabled: boolean;
 
   setPage: (page: AppPage) => void;
+  setLearningMode: (mode: LearningMode) => void;
+  toggleLearningMode: () => void;
   openLesson: (lessonId: string, options?: { stepIndex?: number; input?: Record<string, unknown> }) => void;
   clearPendingRestore: () => void;
   setActivePresetId: (presetId: string) => void;
@@ -102,7 +106,8 @@ function saveLocal(key: string, val: unknown): void {
 export const useAppStore = create<AppState>()(
   immer((set, get) => ({
     currentPage: 'home',
-    activeLessonId: '14-1-dynamic-programming',
+    learningMode: loadLocal<LearningMode>('algolens_learning_mode', 'beginner'),
+    activeLessonId: '02-1-iteration-vs-recursion',
     activePresetId: 'default',
     pendingRestoreStepIndex: null,
     pendingRestoreInput: null,
@@ -119,6 +124,17 @@ export const useAppStore = create<AppState>()(
       set((state) => {
         state.currentPage = page;
       }),
+
+    setLearningMode: (mode) =>
+      set((state) => {
+        state.learningMode = mode;
+        saveLocal('algolens_learning_mode', mode);
+      }),
+
+    toggleLearningMode: () => {
+      const next: LearningMode = get().learningMode === 'beginner' ? 'pro' : 'beginner';
+      get().setLearningMode(next);
+    },
 
     openLesson: (lessonId, options) =>
       set((state) => {

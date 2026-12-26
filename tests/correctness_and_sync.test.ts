@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { LESSONS, executeLessonTracer } from '../src/engine/tracers/index';
 import { evaluateCodeFillAnswer, evaluatePredictAnswer } from '../src/components/workbench/ExerciseOverlay';
 import { usePlayerStore } from '../src/engine/playerStore';
+import { useAppStore } from '../src/engine/appStore';
+import { BEGINNER_GUIDES, STARTER_TRACK_IDS, getBeginnerGuide } from '../src/engine/beginnerGuides';
 import { CodeTracer } from '../src/engine/CodeTracer';
 import { extractUserLineFromStack } from '../src/engine/workerSandbox';
 import { LanguageId } from '../src/types/trace';
@@ -270,5 +272,32 @@ describe('Correctness, Property Tests & Code-Animation Sync Invariants', () => {
         expect(baseStep!.lineMap[lang]).toBe(res.anchorMap!.base[lang]);
       }
     }
+  });
+
+  it('provides complete zero-foundation beginner guides for all 21 lessons and defaults to beginner mode at lesson 1', () => {
+    for (const lesson of LESSONS) {
+      const guide = BEGINNER_GUIDES[lesson.id];
+      expect(guide).toBeDefined();
+      expect(guide.guidingQuestion.trim().length).toBeGreaterThan(8);
+      expect(guide.tagline.trim().length).toBeGreaterThan(5);
+      expect(guide.analogy.trim().length).toBeGreaterThan(15);
+      expect(guide.whyLearn.trim().length).toBeGreaterThan(8);
+      expect(guide.coreSteps.length).toBeGreaterThanOrEqual(3);
+      expect(guide.watchFor.trim().length).toBeGreaterThan(8);
+      expect(guide.glossary.length).toBeGreaterThanOrEqual(2);
+      expect(getBeginnerGuide(lesson.id).lessonId).toBe(lesson.id);
+    }
+
+    for (const starterId of STARTER_TRACK_IDS) {
+      expect(LESSONS.some((l) => l.id === starterId)).toBe(true);
+    }
+
+    const app = useAppStore.getState();
+    expect(app.learningMode).toBe('beginner');
+    expect(app.activeLessonId).toBe('02-1-iteration-vs-recursion');
+    app.setLearningMode('pro');
+    expect(useAppStore.getState().learningMode).toBe('pro');
+    app.toggleLearningMode();
+    expect(useAppStore.getState().learningMode).toBe('beginner');
   });
 });

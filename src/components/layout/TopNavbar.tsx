@@ -1,32 +1,23 @@
 import React from 'react';
-import {
-  BookOpen,
-  Compass,
-  FlaskConical,
-  HelpCircle,
-  Home,
-  Moon,
-  Sun,
-  Target,
-  User,
-  Eye,
-} from 'lucide-react';
+import { HelpCircle, Moon, Sun, Eye } from 'lucide-react';
 import { AppPage, useAppStore } from '../../engine/appStore';
 import { LanguageId } from '../../types/trace';
 
-const NAV_ITEMS: { id: AppPage; label: string; icon: React.ReactNode }[] = [
-  { id: 'home', label: '首页工作台', icon: <Home size={15} /> },
-  { id: 'path', label: '学习路径图谱', icon: <Compass size={15} /> },
-  { id: 'workbench', label: '学习工作台', icon: <BookOpen size={15} /> },
-  { id: 'lab', label: '复杂度实验室', icon: <FlaskConical size={15} /> },
-  { id: 'quiz', label: '练习与错题本', icon: <Target size={15} /> },
-  { id: 'profile', label: '个人中心', icon: <User size={15} /> },
+const NAV_ITEMS: { id: AppPage; label: string }[] = [
+  { id: 'home', label: '目录' },
+  { id: 'workbench', label: '课程阅读' },
+  { id: 'path', label: '知识图谱' },
+  { id: 'lab', label: '复杂度实验' },
+  { id: 'quiz', label: '练习本' },
+  { id: 'profile', label: '进度与笔记' },
 ];
 
 export const TopNavbar: React.FC = () => {
   const {
     currentPage,
+    learningMode,
     setPage,
+    setLearningMode,
     profile,
     setLanguage,
     toggleTheme,
@@ -40,77 +31,113 @@ export const TopNavbar: React.FC = () => {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        padding: '8px 16px',
-        background: 'var(--bg-surface)',
+        padding: '0 24px',
+        minHeight: 54,
+        background: 'var(--bg-nav)',
+        backdropFilter: 'blur(8px)',
+        WebkitBackdropFilter: 'blur(8px)',
         borderBottom: '1px solid var(--border-color)',
         position: 'sticky',
         top: 0,
         zIndex: 40,
-        gap: 12,
+        gap: 16,
         flexWrap: 'wrap',
       }}
     >
-      <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
-        <div
+      <div style={{ display: 'flex', alignItems: 'center', gap: 24, flexWrap: 'wrap' }}>
+        <button
+          type="button"
           onClick={() => setPage('home')}
-          style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 9,
+            cursor: 'pointer',
+            background: 'none',
+            border: 'none',
+            padding: '10px 0',
+            color: 'var(--text-primary)',
+          }}
         >
-          <div
+          <span
+            className="mono"
             style={{
-              width: 30,
-              height: 30,
-              borderRadius: 8,
-              background: 'linear-gradient(135deg, #2563eb, #8b5cf6)',
-              color: '#fff',
-              display: 'flex',
+              width: 26,
+              height: 26,
+              borderRadius: 5,
+              background: 'var(--text-primary)',
+              color: 'var(--bg-surface)',
+              display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
-              fontWeight: 800,
-              fontSize: 14,
+              fontWeight: 700,
+              fontSize: 12,
+              letterSpacing: '-0.03em',
             }}
           >
             AL
-          </div>
-          <div>
-            <div style={{ fontWeight: 800, fontSize: 15, lineHeight: 1.1 }}>AlgoLens</div>
-            <div style={{ fontSize: 10, color: 'var(--text-muted)' }}>算法可视实验室</div>
-          </div>
-        </div>
+          </span>
+          <span className="font-serif" style={{ fontWeight: 700, fontSize: 16, letterSpacing: '0.01em' }}>
+            AlgoLens
+          </span>
+        </button>
 
-        <nav style={{ display: 'flex', alignItems: 'center', gap: 4, flexWrap: 'wrap' }}>
+        <nav style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
           {NAV_ITEMS.map((item) => {
             const active = currentPage === item.id;
             return (
               <button
                 key={item.id}
                 type="button"
-                className={`btn btn-sm ${active ? 'btn-primary' : ''}`}
+                className={`nav-link ${active ? 'nav-link-active' : ''}`}
                 onClick={() => setPage(item.id)}
               >
-                {item.icon}
-                <span>{item.label}</span>
+                {item.label}
               </button>
             );
           })}
         </nav>
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 0', flexWrap: 'wrap' }}>
+        <div
+          className="segmented-control"
+          role="group"
+          aria-label="切换阅读或调试视角"
+          title="阅读模式适合初次学习，以讲解与图解为主；调试模式展开全部参数、断点与沙盒"
+        >
+          <button
+            type="button"
+            className={`segmented-item ${learningMode === 'beginner' ? 'segmented-item-active' : ''}`}
+            onClick={() => setLearningMode('beginner')}
+          >
+            阅读模式
+          </button>
+          <button
+            type="button"
+            className={`segmented-item ${learningMode === 'pro' ? 'segmented-item-active' : ''}`}
+            onClick={() => setLearningMode('pro')}
+          >
+            调试模式
+          </button>
+        </div>
+
         <select
           aria-label="选择编程语言"
           value={profile.preferredLang}
           onChange={(e) => setLanguage(e.target.value as LanguageId)}
           style={{
             padding: '4px 8px',
-            borderRadius: 7,
+            borderRadius: 6,
             border: '1px solid var(--border-color)',
-            background: 'var(--bg-subtle)',
+            background: 'var(--bg-surface)',
             color: 'var(--text-primary)',
             fontSize: 12,
-            fontWeight: 600,
+            fontWeight: 500,
+            cursor: 'pointer',
           }}
         >
-          <option value="cpp">C++ (默认)</option>
+          <option value="cpp">C++</option>
           <option value="python">Python</option>
           <option value="java">Java</option>
           <option value="javascript">JavaScript</option>
@@ -118,31 +145,29 @@ export const TopNavbar: React.FC = () => {
 
         <button
           type="button"
-          className={`btn btn-sm ${profile.colorblindMode ? 'btn-primary' : ''}`}
+          className={`btn btn-sm ${profile.colorblindMode ? 'btn-accent' : 'btn-ghost'}`}
           onClick={() => setColorblindMode(!profile.colorblindMode)}
-          title="切换 Okabe-Ito 色盲友好主题"
+          title="切换 Okabe-Ito 色盲友好配色与纹理"
         >
           <Eye size={14} />
-          <span style={{ fontSize: 11 }}>色盲友好</span>
         </button>
 
         <button
           type="button"
-          className="btn btn-sm"
+          className="btn btn-sm btn-ghost"
           onClick={toggleTheme}
-          title="切换浅色 / 深色模式"
+          title="切换浅色 / 深色纸面"
         >
           {profile.themeMode === 'light' ? <Moon size={14} /> : <Sun size={14} />}
         </button>
 
         <button
           type="button"
-          className="btn btn-sm"
+          className="btn btn-sm btn-ghost"
           onClick={() => setShortcutModalOpen(true)}
-          title="键盘快捷键速查 (?)"
+          title="快捷键说明 (?)"
         >
           <HelpCircle size={14} />
-          <span className="mono">?</span>
         </button>
       </div>
     </header>

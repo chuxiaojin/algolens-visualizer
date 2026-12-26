@@ -84,7 +84,7 @@ export const AiTutorDrawer: React.FC<AiTutorDrawerProps> = ({
 
       <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
         <button type="button" className="btn btn-sm btn-primary" onClick={() => askTutor('请结合当前变量和数组状态解释这一步')} disabled={loading}>
-          {loading ? '分析现场中...' : '✨ 一键解释这一步'}
+          {loading ? '正在分析当前状态...' : '解释当前步骤'}
         </button>
         {lessonId === '14-1-dynamic-programming' && (
           <button type="button" className="btn btn-sm" onClick={() => askTutor('为什么一维 0-1 背包内层循环要倒序？')} disabled={loading}>
